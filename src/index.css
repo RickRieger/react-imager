@@ -1,4 +1,10 @@
-#root{
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+#root {
   display: flex;
   justify-content: center;
+  padding: 2vw;
 }
