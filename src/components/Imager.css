@@ -1,66 +1,86 @@
-.body{
-  height:90vh;
-  width:60vw;
-  padding:20px;
+.body {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  box-sizing: border-box;
   background-color: grey;
-  justify-content: center;
 }
 
-html{
-  height:100vh;
-  padding:10%;
-  
+h1 {
+  text-align: center;
+  margin-top: 0;
 }
-.container{
-  display: flex;
-  justify-content: center;
-}
- #large-image-container > img{
-  object-fit: cover;
-  object-position: 50% 60%;
-   width:60vw;
-   height:25vh;
- }
- #large-image-container{
-   display: flex;
-   justify-content: center;
- }
- .controls{
-   display:flex;
-   flex-direction:row;
-   justify-content: space-between;
-   margin-top: 20px;
-   margin-bottom: 20px;
- }
- button{
-   width:100px;
-   height:25px;
- }
- #btn-right{
-   margin-left:10px;
- }
- h1{
-   text-align: center;
- }
 
-.cars{
-display:flex;
-justify-content: space-between;
-margin-bottom: 0px;
-flex-wrap: wrap;
-width:100%;
-height:40%;
-background-color: grey;
-}
-.children{
-  flex:1 0 25%;
-  margin:auto;
+#large-image-container {
   display: flex;
-  margin-top:1%;
+  flex-direction: column;
+  align-items: center;
 }
-img{
+
+/* the whole photo shows, whether it's tall or wide */
+#large-image-container > img {
+  width: 100%;
+  height: 60vh;
+  object-fit: contain;
+  background-color: #555;
+}
+
+.position {
+  margin: 8px 0 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.controls button {
+  width: 100px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  cursor: default;
+}
+
+/* the 12 thumbnails: 6 across on a wide screen, 3 on a phone */
+.cars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.thumbnail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
-  width:100px;
-  height:100px;
-  margin: auto;
+}
+
+/* the photo shown large */
+.thumbnail[aria-pressed="true"] {
+  border-color: white;
+}
+
+@media (max-width: 600px) {
+  .cars {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
